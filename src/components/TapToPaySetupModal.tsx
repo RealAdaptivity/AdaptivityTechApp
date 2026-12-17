@@ -104,7 +104,7 @@ export const TapToPaySetupModal: React.FC<Props> = ({ visible, onClose, onReady 
   return (
     <SheetModal visible={visible} onClose={onClose} title="Tap to Pay on iPhone">
       <ScrollView contentContainerStyle={styles.scroll}>
-        {step.kind === 'loading' && <ActivityIndicator color={colors.brand.orange} style={{ marginTop: 40 }} />}
+        {step.kind === 'loading' && <ActivityIndicator color={colors.brand.primary} style={{ marginTop: 40 }} />}
 
         {step.kind === 'unsupported' && (
           <>
@@ -152,7 +152,7 @@ export const TapToPaySetupModal: React.FC<Props> = ({ visible, onClose, onReady 
           <>
             <Text style={styles.title}>Setting up Tap to Pay on iPhone</Text>
             <View style={styles.progressRow}>
-              <ActivityIndicator color={colors.brand.orange} />
+              <ActivityIndicator color={colors.brand.primary} />
               <Text style={styles.body}>
                 {reader?.label ?? 'Preparing Tap to Pay on iPhone…'}
                 {reader?.percent != null ? ` ${reader.percent}%` : ''}
@@ -212,11 +212,11 @@ const styles = StyleSheet.create({
   small: { color: colors.text.muted, fontSize: 12, lineHeight: 17 },
   progressRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   bar: { height: 6, borderRadius: 3, backgroundColor: colors.bg.card, overflow: 'hidden' },
-  barFill: { height: 6, backgroundColor: colors.brand.orange },
+  barFill: { height: 6, backgroundColor: colors.brand.primary },
   primary: {
     minHeight: 54,
     borderRadius: borderRadius.lg,
-    backgroundColor: colors.brand.orange,
+    backgroundColor: colors.brand.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.md,

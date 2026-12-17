@@ -93,14 +93,14 @@ export const TapToPayLaunch: React.FC = () => {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg.primary, padding: spacing.xl, justifyContent: 'space-between' },
   center: { flex: 1, justifyContent: 'center', gap: spacing.md },
-  kicker: { color: colors.brand.orange, fontSize: 13, fontWeight: '800', textTransform: 'uppercase' },
+  kicker: { color: colors.brand.primary, fontSize: 13, fontWeight: '800', textTransform: 'uppercase' },
   title: { color: colors.text.primary, fontSize: 32, fontWeight: '800' },
   body: { color: colors.text.secondary, fontSize: 17, lineHeight: 25 },
   actions: { gap: spacing.sm },
   primary: {
     minHeight: 56,
     borderRadius: borderRadius.lg,
-    backgroundColor: colors.brand.orange,
+    backgroundColor: colors.brand.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },

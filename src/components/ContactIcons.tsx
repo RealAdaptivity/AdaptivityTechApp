@@ -40,3 +40,25 @@ export const NavigateIcon: React.FC<IconProps> = ({ size = 22, color }) => (
     />
   </Svg>
 );
+
+/** Bottom tab bar: jobs list. */
+export const JobsTabIcon: React.FC<IconProps> = ({ size = 22, color }) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <Path
+      d="M8 6.5V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5M4.5 6.5h15A1.5 1.5 0 0 1 21 8v10.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5V8a1.5 1.5 0 0 1 1.5-1.5ZM3 12.5h18M12 11v3"
+      stroke={color}
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </Svg>
+);
+
+/** Bottom tab bar: the tech's own account and settings. */
+export const MeTabIcon: React.FC<IconProps> = ({ size = 22, color }) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <Circle cx={12} cy={12} r={9} stroke={color} strokeWidth={1.9} />
+    <Circle cx={12} cy={10} r={3} stroke={color} strokeWidth={1.9} />
+    <Path d="M6.2 18.2c1.3-1.9 3.4-3 5.8-3s4.5 1.1 5.8 3" stroke={color} strokeWidth={1.9} strokeLinecap="round" />
+  </Svg>
+);

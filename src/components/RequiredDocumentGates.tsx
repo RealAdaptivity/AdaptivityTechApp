@@ -81,7 +81,7 @@ export const RequiredDocumentGates: React.FC<Props> = ({ refreshKey, onChanged }
         <View style={[styles.banner, styles.amber]}>
           <Text style={[styles.headline, { color: '#fde68a' }]}>📝 {agreementHeadline}</Text>
           <Text style={[styles.detail, { color: 'rgba(253,230,138,0.8)' }]}>{agreementDetail}</Text>
-          <TouchableOpacity style={[styles.btn, { backgroundColor: colors.brand.amber }]} onPress={() => setAgreementOpen(true)}>
+          <TouchableOpacity style={[styles.btn, { backgroundColor: colors.status.warning }]} onPress={() => setAgreementOpen(true)}>
             <Text style={styles.btnText}>Read & sign the agreement →</Text>
           </TouchableOpacity>
         </View>

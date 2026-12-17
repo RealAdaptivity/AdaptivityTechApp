@@ -28,7 +28,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundColor": "#090a0f"
+        "backgroundColor": "#0b0c10"
       },
       "package": "com.adaptivity.perf"
     },
@@ -39,7 +39,7 @@
         {
           "image": "./assets/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#090a0f"
+          "backgroundColor": "#0b0c10"
         }
       ]
     ],

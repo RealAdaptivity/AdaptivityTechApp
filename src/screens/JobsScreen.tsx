@@ -496,7 +496,7 @@ export const JobsScreen: React.FC = () => {
   if (loading) {
     return (
       <View style={[styles.container, styles.centered]}>
-        <ActivityIndicator color={colors.brand.orange} />
+        <ActivityIndicator color={colors.brand.primary} />
       </View>
     );
   }
@@ -509,7 +509,7 @@ export const JobsScreen: React.FC = () => {
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={() => void onRefresh()} tintColor={colors.brand.orange} />
+        <RefreshControl refreshing={refreshing} onRefresh={() => void onRefresh()} tintColor={colors.brand.primary} />
       }
     >
       {/* Shift */}
@@ -808,7 +808,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border.primary,
   },
-  filterTabActive: { borderColor: colors.brand.orange, backgroundColor: colors.brand.orange },
+  filterTabActive: { borderColor: colors.brand.primary, backgroundColor: colors.brand.primary },
   filterText: { color: colors.text.muted, fontWeight: '800', fontSize: 11, textTransform: 'uppercase' },
   filterTextActive: { color: '#fff' },
   sectionLabel: {
@@ -828,11 +828,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border.primary,
   },
-  activeCard: { borderColor: 'rgba(249,115,22,0.35)' },
+  activeCard: { borderColor: 'rgba(59,130,246,0.35)' },
   cardHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, marginBottom: 4 },
   customerName: { color: colors.text.primary, fontWeight: '800', fontSize: 15 },
   phone: { color: colors.text.muted, fontSize: 12, marginTop: 2 },
-  phoneAccent: { color: colors.brand.orange, fontSize: 12, fontWeight: '700', marginTop: 2 },
+  phoneAccent: { color: colors.brand.primary, fontSize: 12, fontWeight: '700', marginTop: 2 },
   dueBadge: {
     color: '#fbbf24',
     fontSize: 10,
@@ -845,7 +845,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     overflow: 'hidden',
   },
-  refCode: { color: colors.brand.orange, fontWeight: '800', fontSize: 11, marginBottom: 4 },
+  refCode: { color: colors.brand.primary, fontWeight: '800', fontSize: 11, marginBottom: 4 },
   vehicleText: { color: colors.text.secondary, fontSize: 13, marginBottom: 2 },
   fieldLabel: { color: colors.text.muted, fontSize: 10, fontWeight: '800', textTransform: 'uppercase', marginTop: 6 },
   addressText: { color: colors.text.primary, fontSize: 12, marginBottom: 2 },
@@ -854,17 +854,17 @@ const styles = StyleSheet.create({
   amberHint: { color: 'rgba(251,191,36,0.9)', fontSize: 11, marginTop: 6 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 },
   chip: {
-    color: '#fdba74',
+    color: '#93c5fd',
     fontSize: 10,
     fontWeight: '800',
-    backgroundColor: 'rgba(249,115,22,0.15)',
+    backgroundColor: 'rgba(59,130,246,0.15)',
     borderRadius: 6,
     paddingHorizontal: 8,
     paddingVertical: 3,
     overflow: 'hidden',
   },
   matchHint: { color: '#86efac', fontSize: 11, fontWeight: '600', marginTop: 4 },
-  statusPill: { color: colors.brand.orange, fontSize: 10, fontWeight: '800', marginTop: spacing.sm, textTransform: 'uppercase' },
+  statusPill: { color: colors.brand.primary, fontSize: 10, fontWeight: '800', marginTop: spacing.sm, textTransform: 'uppercase' },
   doneBadge: {
     color: '#34d399',
     fontSize: 10,
@@ -889,11 +889,11 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: borderRadius.md,
     borderWidth: 1,
-    borderColor: colors.border.orange,
-    backgroundColor: 'rgba(249,115,22,0.1)',
+    borderColor: colors.border.brand,
+    backgroundColor: 'rgba(59,130,246,0.1)',
   },
   contactText: { color: colors.text.primary, fontWeight: '800', fontSize: 12 },
-  primaryBtn: { ...btnBase, backgroundColor: colors.brand.orange },
+  primaryBtn: { ...btnBase, backgroundColor: colors.brand.primary },
   secondaryBtn: { ...btnBase, backgroundColor: 'rgba(255,255,255,0.1)' },
   completeBtn: { ...btnBase, backgroundColor: '#059669', paddingVertical: 14 },
   noShowBtn: {
@@ -938,7 +938,7 @@ const styles = StyleSheet.create({
 
   invoice: {
     borderWidth: 1,
-    borderColor: 'rgba(249,115,22,0.3)',
+    borderColor: 'rgba(59,130,246,0.3)',
     borderRadius: borderRadius.lg,
     padding: spacing.md,
     backgroundColor: colors.bg.secondary,
@@ -972,7 +972,7 @@ const ContactButton: React.FC<{
     accessibilityRole="button"
     accessibilityLabel={label}
   >
-    <Icon color={colors.brand.orange} />
+    <Icon color={colors.brand.primary} />
     <Text style={styles.contactText}>{label}</Text>
   </TouchableOpacity>
 );
