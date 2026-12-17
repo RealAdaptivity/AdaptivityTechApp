@@ -169,7 +169,7 @@ export const EarningsScreen: React.FC = () => {
 
       <Text style={styles.sectionTitle}>Recent job payouts</Text>
       {loading ? (
-        <ActivityIndicator color={colors.brand.orange} style={{ marginTop: 24 }} />
+        <ActivityIndicator color={colors.brand.primary} style={{ marginTop: 24 }} />
       ) : rows.length === 0 ? (
         <Text style={styles.emptyText}>Completed paid jobs will appear here.</Text>
       ) : (
@@ -249,13 +249,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg.input,
   },
   methodSelected: {
-    borderColor: colors.brand.orange,
-    backgroundColor: 'rgba(249, 115, 22, 0.08)',
+    borderColor: colors.brand.primary,
+    backgroundColor: 'rgba(59,130,246,0.08)',
   },
   methodName: { fontSize: 14, fontWeight: '700', color: colors.text.primary },
   methodMeta: { fontSize: 12, color: colors.text.muted, marginTop: 4, lineHeight: 17 },
   cashOutButton: {
-    backgroundColor: colors.brand.orange,
+    backgroundColor: colors.brand.primary,
     borderRadius: borderRadius.md,
     paddingVertical: 16,
     alignItems: 'center',
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
   weeklyAmount: { fontSize: 24, fontWeight: '800', color: colors.text.primary, marginTop: 4 },
   pdfBtn: {
     marginTop: spacing.md,
-    backgroundColor: colors.brand.orange,
+    backgroundColor: colors.brand.primary,
     borderRadius: borderRadius.md,
     paddingVertical: 12,
     paddingHorizontal: spacing.lg,

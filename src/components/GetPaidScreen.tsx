@@ -654,7 +654,7 @@ export const GetPaidScreen: React.FC<Props> = ({ job, visible, onClose, onClosed
         <View style={styles.footer}>
           {readying ? (
             <View style={styles.readying}>
-              <ActivityIndicator color={colors.brand.orange} />
+              <ActivityIndicator color={colors.brand.primary} />
               <Text style={styles.readyingText}>
                 Tap to Pay on iPhone will be ready soon. {readying.label}
                 {readying.percent != null ? ` ${readying.percent}%` : ''}
@@ -796,7 +796,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 6,
   },
-  segOn: { backgroundColor: 'rgba(249,115,22,0.2)', borderColor: colors.brand.orange },
+  segOn: { backgroundColor: 'rgba(59,130,246,0.2)', borderColor: colors.brand.primary },
   segText: { color: colors.text.primary, fontSize: 13, fontWeight: '700' },
 
   receipt: { backgroundColor: '#fafaf9', borderRadius: 18, padding: spacing.lg },
@@ -814,7 +814,7 @@ const styles = StyleSheet.create({
   },
   rLineCol: { gap: 8, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#d4d4d8', borderStyle: 'dashed' },
   rLabel: { color: '#18181b', fontSize: 15, fontWeight: '700' },
-  rLink: { color: '#c2410c', fontSize: 12, fontWeight: '700', marginTop: 2 },
+  rLink: { color: '#1d4ed8', fontSize: 12, fontWeight: '700', marginTop: 2 },
   rAmount: { color: '#18181b', fontSize: 15, fontWeight: '700' },
   struck: { color: '#a1a1aa', textDecorationLine: 'line-through' },
   rInput: {
@@ -891,7 +891,7 @@ const styles = StyleSheet.create({
   cardBtn: {
     minHeight: 56,
     borderRadius: 16,
-    backgroundColor: colors.brand.orange,
+    backgroundColor: colors.brand.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
@@ -928,5 +928,5 @@ const styles = StyleSheet.create({
   closedTitle: { color: colors.text.primary, fontSize: 22, fontWeight: '800' },
   closedPayout: { color: '#a7f3d0', fontSize: 15 },
   sendTitle: { color: colors.text.primary, fontSize: 17, fontWeight: '800' },
-  link: { color: colors.brand.orange, fontSize: 14, fontWeight: '700' },
+  link: { color: colors.brand.primary, fontSize: 14, fontWeight: '700' },
 });

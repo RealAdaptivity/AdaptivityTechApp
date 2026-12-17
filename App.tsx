@@ -9,14 +9,19 @@ import { RequiredDocumentGates } from './src/components/RequiredDocumentGates';
 import { TapToPayLaunch } from './src/components/TapToPayLaunch';
 import { registerDevicePushToken } from './src/lib/pushNotifications';
 import { fetchMyDisplayName, supabase } from './src/lib/supabase';
+import { JobsTabIcon, MeTabIcon } from './src/components/ContactIcons';
 import { colors } from './src/theme/colors';
 
 type TabId = 'jobs' | 'settings';
 
-const TABS: { id: TabId; label: string; icon: string }[] = [
-  { id: 'jobs', label: 'Jobs', icon: '📋' },
-  { id: 'settings', label: 'Settings', icon: '⚙️' },
+const TABS: { id: TabId; label: string; title: string; Icon: typeof JobsTabIcon }[] = [
+  { id: 'jobs', label: 'Jobs', title: 'Jobs', Icon: JobsTabIcon },
+  { id: 'settings', label: 'Settings', title: 'Settings', Icon: MeTabIcon },
 ];
+
+function todayLabel(): string {
+  return new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+}
 
 export default function App() {
   return (
@@ -52,7 +57,7 @@ function Root() {
   if (!authReady) {
     return (
       <View style={[styles.container, styles.centered]}>
-        <ActivityIndicator color={colors.brand.orange} />
+        <ActivityIndicator color={colors.brand.soft} />
       </View>
     );
   }
@@ -98,18 +103,17 @@ function TechShell({ onSignOut }: { onSignOut: () => Promise<void> }) {
       <View style={[styles.header, { paddingTop: insets.top + 10, paddingLeft: insets.left + 16, paddingRight: insets.right + 16 }]}>
         <Image source={require('./assets/logo.png')} style={styles.headerLogo} />
         <View style={styles.headerText}>
-          <View style={styles.headerTitleRow}>
-            <Text style={styles.headerTitle} numberOfLines={1}>
-              ADAPTIVITY TECH
-            </Text>
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>TECHNICIAN</Text>
-            </View>
-          </View>
+          <Text style={styles.headerTitle} numberOfLines={1}>
+            {TABS.find((t) => t.id === activeTab)?.title}
+          </Text>
           <Text style={styles.headerSubtitle} numberOfLines={1}>
-            {displayName ? `${displayName} · live dispatch` : 'Live dispatch'}
+            {todayLabel()}
+            {displayName ? ` · ${displayName}` : ' · Live dispatch'}
           </Text>
         </View>
+        <Text style={styles.wordmark}>
+          ADAPTIVITY <Text style={styles.wordmarkAccent}>TECH</Text>
+        </Text>
       </View>
 
       <RequiredDocumentGates refreshKey={documentsVersion} onChanged={bumpDocuments} />
@@ -129,6 +133,7 @@ function TechShell({ onSignOut }: { onSignOut: () => Promise<void> }) {
       <View style={[styles.tabBar, { paddingBottom: Math.max(insets.bottom, 8), paddingLeft: insets.left, paddingRight: insets.right }]}>
         {TABS.map((tab) => {
           const active = activeTab === tab.id;
+          const tint = active ? colors.brand.soft : colors.text.secondary;
           return (
             <TouchableOpacity
               key={tab.id}
@@ -136,11 +141,11 @@ function TechShell({ onSignOut }: { onSignOut: () => Promise<void> }) {
               onPress={() => setActiveTab(tab.id)}
               activeOpacity={0.7}
               accessibilityRole="tab"
+              accessibilityLabel={tab.label}
               accessibilityState={{ selected: active }}
             >
-              {active && <View style={styles.tabIndicator} />}
-              <Text style={styles.tabIcon}>{tab.icon}</Text>
-              <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>{tab.label}</Text>
+              <tab.Icon size={22} color={tint} />
+              <Text style={[styles.tabLabel, { color: tint }]}>{tab.label}</Text>
             </TouchableOpacity>
           );
         })}
@@ -153,46 +158,37 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg.primary },
   centered: { justifyContent: 'center', alignItems: 'center' },
   header: {
-    backgroundColor: colors.bg.card,
+    backgroundColor: colors.bg.primary,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border.primary,
-    paddingBottom: 12,
+    borderBottomColor: 'rgba(255,255,255,0.06)',
+    paddingBottom: 10,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
   },
-  headerLogo: { width: 36, height: 36, borderRadius: 10, resizeMode: 'contain' },
+  headerLogo: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    resizeMode: 'cover',
+    shadowColor: colors.brand.primary,
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+  },
   headerText: { flex: 1, minWidth: 0 },
-  headerTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  headerTitle: { fontSize: 15, fontWeight: '800', color: colors.text.primary, letterSpacing: 0.5, flexShrink: 1 },
-  badge: {
-    backgroundColor: 'rgba(16,185,129,0.15)',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: 'rgba(16,185,129,0.3)',
-  },
-  badgeText: { fontSize: 9, fontWeight: '700', color: colors.status.success, letterSpacing: 0.5 },
-  headerSubtitle: { fontSize: 11, color: colors.text.muted, marginTop: 2 },
+  headerTitle: { fontSize: 17, fontWeight: '700', color: colors.text.primary },
+  headerSubtitle: { fontSize: 12, color: colors.text.secondary, marginTop: 1 },
+  wordmark: { fontSize: 11, fontWeight: '900', fontStyle: 'italic', color: colors.text.primary, letterSpacing: 0.3 },
+  wordmarkAccent: { color: colors.brand.primary },
   screenContainer: { flex: 1 },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: colors.bg.card,
+    backgroundColor: colors.bg.tabBar,
     borderTopWidth: 1,
     borderTopColor: colors.border.primary,
-    paddingTop: 8,
+    paddingHorizontal: 6,
   },
-  tabItem: { flex: 1, alignItems: 'center', paddingVertical: 6 },
-  tabIcon: { fontSize: 20, marginBottom: 4 },
-  tabLabel: { fontSize: 11, fontWeight: '600', color: colors.text.muted },
-  tabLabelActive: { color: colors.brand.orange },
-  tabIndicator: {
-    position: 'absolute',
-    top: -8,
-    width: 32,
-    height: 3,
-    borderRadius: 2,
-    backgroundColor: colors.brand.orange,
-  },
+  tabItem: { flex: 1, minHeight: 58, alignItems: 'center', justifyContent: 'center', gap: 2 },
+  tabLabel: { fontSize: 11, fontWeight: '600' },
 });

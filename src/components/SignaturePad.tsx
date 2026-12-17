@@ -139,5 +139,5 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   clearBtn: { alignSelf: 'flex-end', paddingVertical: 6 },
-  clearText: { color: colors.brand.orange, fontSize: 12, fontWeight: '700' },
+  clearText: { color: colors.brand.primary, fontSize: 12, fontWeight: '700' },
 });

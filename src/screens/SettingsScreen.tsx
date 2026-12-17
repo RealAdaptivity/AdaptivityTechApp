@@ -503,7 +503,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onLogout, refres
               disabled={savingCapacity}
               activeOpacity={0.8}
             >
-              <Text style={[styles.taxTitle, on && { color: colors.brand.orange }]}>
+              <Text style={[styles.taxTitle, on && { color: colors.brand.primary }]}>
                 {on ? '✓ ' : ''}
                 {title}
               </Text>
@@ -752,24 +752,24 @@ const styles = StyleSheet.create({
   readonlyText: { fontSize: 13, color: colors.text.muted, fontFamily: 'monospace' },
   statusText: { fontSize: 13, color: colors.text.secondary, lineHeight: 18 },
   primaryButton: {
-    backgroundColor: colors.brand.orange,
+    backgroundColor: colors.brand.primary,
     borderRadius: borderRadius.md,
     paddingVertical: 14,
     alignItems: 'center',
     marginTop: spacing.lg,
   },
   primaryButtonText: { fontSize: 13, fontWeight: '700', color: '#fff' },
-  linkText: { fontSize: 12, color: colors.brand.orange, textDecorationLine: 'underline' },
+  linkText: { fontSize: 12, color: colors.brand.primary, textDecorationLine: 'underline' },
   updateButton: {
     backgroundColor: colors.bg.input,
     borderRadius: borderRadius.md,
     borderWidth: 1,
-    borderColor: colors.border.orange,
+    borderColor: colors.border.brand,
     paddingVertical: 14,
     alignItems: 'center',
     marginTop: spacing.sm,
   },
-  updateText: { fontSize: 13, fontWeight: '600', color: colors.brand.orange },
+  updateText: { fontSize: 13, fontWeight: '600', color: colors.brand.primary },
   specialtyGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   specialtyChip: {
     paddingHorizontal: 12,
@@ -780,11 +780,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg.input,
   },
   specialtyChipOn: {
-    borderColor: colors.brand.orange,
-    backgroundColor: 'rgba(249,115,22,0.15)',
+    borderColor: colors.brand.primary,
+    backgroundColor: 'rgba(59,130,246,0.15)',
   },
   specialtyChipText: { color: colors.text.muted, fontWeight: '700', fontSize: 12 },
-  specialtyChipTextOn: { color: colors.brand.orange },
+  specialtyChipTextOn: { color: colors.brand.primary },
   inventoryRow: {
     paddingVertical: 10,
     paddingHorizontal: 12,
@@ -795,8 +795,8 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   inventoryRowOn: {
-    borderColor: colors.brand.orange,
-    backgroundColor: 'rgba(249,115,22,0.12)',
+    borderColor: colors.brand.primary,
+    backgroundColor: 'rgba(59,130,246,0.12)',
   },
   unavailRow: {
     flexDirection: 'row',
@@ -820,7 +820,7 @@ const styles = StyleSheet.create({
   taxTitle: { fontSize: 14, fontWeight: '600', color: colors.text.primary },
   taxSubtitle: { fontSize: 12, color: colors.text.muted, marginTop: 2 },
   downloadButton: {
-    backgroundColor: colors.brand.orange,
+    backgroundColor: colors.brand.primary,
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: borderRadius.sm,

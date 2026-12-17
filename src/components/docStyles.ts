@@ -5,7 +5,7 @@ import { colors, spacing, borderRadius } from '../theme/colors';
 export const docStyles = StyleSheet.create({
   scroll: { padding: spacing.lg, paddingBottom: 48 },
   step: {
-    color: colors.brand.orange,
+    color: colors.brand.primary,
     fontSize: 11,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -19,13 +19,13 @@ export const docStyles = StyleSheet.create({
   unlocked: { color: colors.status.success, fontSize: 11, textAlign: 'center', marginBottom: spacing.md },
   jump: {
     borderWidth: 1,
-    borderColor: colors.border.orange,
+    borderColor: colors.border.brand,
     borderRadius: borderRadius.md,
     paddingVertical: 10,
     alignItems: 'center',
     marginBottom: spacing.md,
   },
-  jumpText: { color: colors.brand.orange, fontSize: 11, fontWeight: '700' },
+  jumpText: { color: colors.brand.primary, fontSize: 11, fontWeight: '700' },
   signBox: {
     borderWidth: 1,
     borderColor: colors.border.primary,
@@ -54,7 +54,7 @@ export const docStyles = StyleSheet.create({
   fieldError: { color: '#f87171', fontSize: 10, marginTop: 2 },
   readonly: { color: colors.text.muted, fontSize: 12, marginTop: 2 },
   ackRow: { flexDirection: 'row', gap: 8, marginTop: spacing.md, alignItems: 'flex-start' },
-  ackBox: { color: colors.brand.orange, fontSize: 18, lineHeight: 20 },
+  ackBox: { color: colors.brand.primary, fontSize: 18, lineHeight: 20 },
   ackText: { flex: 1, color: colors.text.secondary, fontSize: 11, lineHeight: 16 },
   error: {
     color: '#f87171',

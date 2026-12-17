@@ -1,24 +1,28 @@
-// Adaptivity Performance — Native iOS Theme Colors
-// Matches the customer website dark theme + orange accent palette
+// Adaptivity Performance — tech app theme.
+// Matches the website's tech portal after the Dec 2026 rebrand: near-black
+// screens, #12141c cards, and the blue of the AP lightning logo in place of
+// the old orange. Amber is kept for warnings only, never as a brand accent.
 
 export const colors = {
   // Backgrounds
   bg: {
-    primary: '#090a0f',
-    secondary: '#0b0c10',
+    primary: '#0b0c10',
+    secondary: '#090a0f',
     card: '#12141c',
     cardHover: '#181a24',
-    input: '#1a1c28',
+    input: '#0b0c10',
+    tabBar: '#0e1016',
     overlay: 'rgba(0,0,0,0.7)',
   },
 
-  // Brand
+  // Brand — AP lightning blue
   brand: {
-    orange: '#f97316',
-    amber: '#f59e0b',
-    orangeLight: '#fb923c',
-    orangeDark: '#ea580c',
-    gradient: ['#f97316', '#f59e0b'] as const,
+    primary: '#2f7bff',
+    soft: '#6fa8ff',
+    strong: '#1d4ed8',
+    tint: 'rgba(59,130,246,0.15)',
+    tintSoft: 'rgba(59,130,246,0.08)',
+    gradient: ['#3b82f6', '#1d4ed8'] as const,
   },
 
   // Text
@@ -27,6 +31,7 @@ export const colors = {
     secondary: '#94a3b8',
     muted: '#64748b',
     inverse: '#0b0c10',
+    onBrand: '#ffffff',
   },
 
   // Status
@@ -45,7 +50,8 @@ export const colors = {
   border: {
     primary: 'rgba(255,255,255,0.08)',
     secondary: 'rgba(255,255,255,0.04)',
-    orange: 'rgba(249,115,22,0.3)',
+    strong: 'rgba(255,255,255,0.15)',
+    brand: 'rgba(59,130,246,0.4)',
     success: 'rgba(16,185,129,0.3)',
   },
 
@@ -70,7 +76,7 @@ export const spacing = {
 export const borderRadius = {
   sm: 8,
   md: 12,
-  lg: 16,
+  lg: 18,
   xl: 20,
   full: 9999,
 };

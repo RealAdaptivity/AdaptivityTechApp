@@ -110,7 +110,7 @@ const TapToPayEducationModal: React.FC<Props & { note: string | null }> = ({ vis
 const styles = StyleSheet.create({
   scroll: { padding: spacing.lg, gap: spacing.md },
   note: { color: colors.text.muted, fontSize: 12 },
-  step: { color: colors.brand.orange, fontSize: 12, fontWeight: '800', textTransform: 'uppercase' },
+  step: { color: colors.brand.primary, fontSize: 12, fontWeight: '800', textTransform: 'uppercase' },
   title: { color: colors.text.primary, fontSize: 22, fontWeight: '800' },
   body: { color: colors.text.secondary, fontSize: 15, lineHeight: 22 },
   row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.lg },
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 52,
     borderRadius: borderRadius.lg,
-    backgroundColor: colors.brand.orange,
+    backgroundColor: colors.brand.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
